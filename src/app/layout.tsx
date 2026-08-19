@@ -30,6 +30,8 @@ export const metadata: Metadata = {
     "Plataforma de talento tecnológico femenino. Formamos mujeres en IA, programación, datos y ciberseguridad, las conectamos con proyectos reales y con empresas. Nace en Manta, Ecuador.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -43,6 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           signUpUrl="/sign-up"
           signInFallbackRedirectUrl="/dashboard"
           signUpFallbackRedirectUrl="/onboarding"
+          allowedRedirectOrigins={[
+            "https://herora-tech.vercel.app",
+            "http://localhost:3000",
+          ]}
           appearance={{
             variables: { colorPrimary: "#6d28ff" },
           }}

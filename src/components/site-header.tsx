@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, UserButton } from "@clerk/nextjs";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { navLinks } from "@/lib/nav";
@@ -22,16 +22,18 @@ export async function SiteHeader() {
         </nav>
         <div className="flex items-center gap-3">
           <Show when="signed-out">
-            <SignInButton mode="modal">
-              <button className="hidden font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white/70 hover:text-white sm:inline">
-                Iniciar sesión
-              </button>
-            </SignInButton>
-            <SignUpButton mode="modal">
-              <button className="btn-shine rounded-full bg-brand px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_rgba(109,40,255,0.45)] hover:bg-violet-500">
-                Únete
-              </button>
-            </SignUpButton>
+            <Link
+              href="/sign-in"
+              className="hidden font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white/70 hover:text-white sm:inline"
+            >
+              Iniciar sesión
+            </Link>
+            <Link
+              href="/sign-up"
+              className="btn-shine rounded-full bg-brand px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_rgba(109,40,255,0.45)] hover:bg-violet-500"
+            >
+              Únete
+            </Link>
           </Show>
           <Show when="signed-in">
             <Link href="/dashboard" className="hidden text-sm text-white/80 hover:text-white sm:inline">

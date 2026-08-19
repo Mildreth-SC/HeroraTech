@@ -29,8 +29,11 @@ export function MobileNav() {
             <Link href="/diagnostico" onClick={() => setOpen(false)}>
               Diagnóstico
             </Link>
-            <Link href="/empleos" onClick={() => setOpen(false)}>
-              Empleos
+            <Link href="/sign-in" onClick={() => setOpen(false)}>
+              Iniciar sesión
+            </Link>
+            <Link href="/sign-up" onClick={() => setOpen(false)}>
+              Únete
             </Link>
           </nav>
         </div>
